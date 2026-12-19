@@ -31,6 +31,9 @@ def main() -> None:
     assert "412 excuses" in ENTRY and "Alibi Ledger" in ENTRY
     assert "8:47" in ENTRY and "94/100" in ENTRY
     assert ENTRY.endswith("never sorry twice.")
+    # Sample excuse carries the sponsor topic explicitly: a late text
+    # to the boss, 12 minutes, punchline in the last word.
+    assert '"Sorry, 12 late' in ENTRY and ENTRY.count("•") == 4
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
